@@ -51,3 +51,17 @@ Camera motion in moving-platform traffic footage may introduce parallax; tiny ob
 - [User-provided traffic video / reference file](https://drive.google.com/file/d/1u4XxnKhQmveE9SlR2k_QcYwSqEtiU8Am/view?usp=drive_link)
 
 This external file was linked by the project owner. Its contents and sharing permissions have not been independently verified. For the assignment, document source, clip duration, resolution and frame rate after downloading.
+
+## Compliance validation — ground-truth toolkit (15 Dec 2026)
+
+This is **not** yet a completed submission. Ground-truth-based tracking accuracy, stationary-vehicle rejection on real footage, hardware throughput, and a linked final annotated output remain pending. The ViT model-visualization assignment is separate and not implemented here.
+
+```bash
+pip install numpy scipy opencv-python
+python tools/prepare_annotations.py input10.mp4 --out annotation_review --step 1
+# Manually annotate every frame as verified_ground_truth.csv, with columns:
+# frame,id,x1,y1,x2,y2,moving
+python tools/evaluate_tracks.py --gt verified_ground_truth.csv --pred v2_sensitive.mp4.csv --frames 300
+```
+
+For stationary two-wheelers, record `moving=0` in the ground truth. Keep the same identity across successive frames. The evaluator computes frame-level precision, recall, IDF1, ID switches, MOTA and small-object recall. **It does not compute HOTA**. The evaluator is an assessment tool, not a tracking-library dependency. Never treat model predictions as independently verified ground truth. Run final throughput on a single consumer GPU or CPU and document device model and measured end-to-end FPS. A Colab T4 is not a consumer GPU.
