@@ -45,3 +45,9 @@ Earlier experimental CSV analysis (300-frame video, not ground-truth evaluation)
 ## Limitations and next work
 
 Camera motion in moving-platform traffic footage may introduce parallax; tiny objects lack reliable appearance features; occlusion and crossings can still fragment or switch tracks. Next: annotate frames, calculate IDF1/HOTA, then compare V2 against a separately developed V3. Video footage is not included in this repository.
+
+## Reference video (Google Drive)
+
+- [User-provided traffic video / reference file](https://drive.google.com/file/d/1u4XxnKhQmveE9SlR2k_QcYwSqEtiU8Am/view?usp=drive_link)
+
+This external file was linked by the project owner. Its contents and sharing permissions have not been independently verified. For the assignment, document source, clip duration, resolution and frame rate after downloading.
