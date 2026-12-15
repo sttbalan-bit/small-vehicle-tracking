@@ -65,3 +65,11 @@ python tools/evaluate_tracks.py --gt verified_ground_truth.csv --pred v2_sensiti
 ```
 
 For stationary two-wheelers, record `moving=0` in the ground truth. Keep the same identity across successive frames. The evaluator computes frame-level precision, recall, IDF1, ID switches, MOTA and small-object recall. **It does not compute HOTA**. The evaluator is an assessment tool, not a tracking-library dependency. Never treat model predictions as independently verified ground truth. Run final throughput on a single consumer GPU or CPU and document device model and measured end-to-end FPS. A Colab T4 is not a consumer GPU.
+
+## Frozen AMAT V2 checkpoint — 15 December 2026
+
+- [Phase 3 tracking diagnostics, reproducibility and annotated-video SHA-256 manifest](docs/AMAT_V2_2026-12-15_CHECKPOINT.md)
+- Reference run: `python run.py input10.mp4 --high 0.35 --output v2_sensitive.mp4`
+- Annotated output MP4: `AMAT_V2_final_annotated_UNVERIFIED.mp4` (30 seconds, 300 frames, 10 FPS, 720p). **Not yet uploaded to GitHub or linked via persistent public storage.**
+- CVAT review: Task 2838131, Job 4829244; imported auto-annotations remain unverified.
+- **87.27% refers to within-track continuity, not ground-truth tracking accuracy.** Full validation and consumer-hardware throughput are still pending.
