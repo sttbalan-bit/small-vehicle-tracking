@@ -1,0 +1,47 @@
+# AMAT V2 — Small Vehicle Detection & Tracking
+
+Custom experimental small-object tracker for 1280×720, 10 FPS traffic video. Built for a take-home assignment requiring an independently implemented association algorithm, motion model, and track lifecycle.
+
+## Setup
+
+Python 3.10+:
+
+```bash
+pip install -r requirements.txt
+python -m unittest -v
+python run.py input10.mp4 --output v2_full.mp4
+python run.py input10.mp4 --no-camera --output v2_motion.mp4
+python run.py input10.mp4 --high 0.35 --output v2_sensitive.mp4
+```
+
+The input video must be 1280×720 at 10 FPS. Output is an annotated MP4 and a bounding-box CSV. The pretrained detector weights (`yolo11s.pt`) may be downloaded by Ultralytics at runtime.
+
+## Algorithm
+
+- YOLO11s, full-frame and overlapping tiled inference; class-aware duplicate suppression.
+- Custom 8-dimensional state [cx, cy, w, h, vx, vy, vw, vh] with adaptive Kalman-style prediction and measurement update.
+- Hungarian association with motion uncertainty, IoU, appearance histogram, scale, and confidence gating.
+- Two-stage association (high-confidence followed by recovery with weak detections).
+- Tentative and confirmed tracks, missed-detection expiry, and movement hysteresis.
+- Optional camera-motion estimation from background optical flow and RANSAC affine fit.
+- No ByteTrack, SORT, DeepSORT, Norfair, or cv2 legacy trackers.
+
+Small object: both box dimensions below 40 pixels. Moving: displacement relative to the estimated camera transform exceeds a size-dependent threshold over recent observations. Parallax can undermine that test.
+
+## Experimental checkpoint
+
+Earlier experimental CSV analysis (300-frame video, not ground-truth evaluation):
+
+| Diagnostic | V1 Enhanced | V2 Sensitive |
+|---|---:|---:|
+| Recorded track observations | 766 | 802 |
+| Small-object observations | 288 | 270 |
+| Short tracks (≤5 observations) | 12 | 3 |
+| Within-track missing frames | 201 | 117 |
+| Within-track continuity | 79.21% | 87.27% |
+
+**Continuity is not accuracy.** IDF1, HOTA, precision, recall, true identity switches, and hardware FPS remain unverified. Ground-truth labelling and a fixed-hardware throughput test are required before final submission. The synthetic tests exercise selected tracker behaviours, not detector quality.
+
+## Limitations and next work
+
+Camera motion in moving-platform traffic footage may introduce parallax; tiny objects lack reliable appearance features; occlusion and crossings can still fragment or switch tracks. Next: annotate frames, calculate IDF1/HOTA, then compare V2 against a separately developed V3. Video footage is not included in this repository.
